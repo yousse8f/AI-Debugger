@@ -4,8 +4,11 @@ import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
 import { User, Meal } from '@/types';
-import { Plus, Trash2, Clock, Flame } from 'lucide-react';
+import { ArrowLeft, Plus, Utensils, TrendingUp, Trash2, Wifi, WifiOff } from 'lucide-react';
 import TopNavigation from '@/components/TopNavigation';
+import { offlineStorage, isOnline, showOfflineNotification } from '@/lib/offline-storage';
+
+export const dynamic = 'force-dynamic';
 
 export default function MealsPage() {
   const router = useRouter();
@@ -13,6 +16,8 @@ export default function MealsPage() {
   const [meals, setMeals] = useState<Meal[]>([]);
   const [loading, setLoading] = useState(true);
   const [addingMeal, setAddingMeal] = useState(false);
+  const [isOfflineMode, setIsOfflineMode] = useState(false);
+  const [pendingSyncCount, setPendingSyncCount] = useState(0);
   const [formData, setFormData] = useState({
     name: '',
     calories: '',
@@ -22,7 +27,59 @@ export default function MealsPage() {
   useEffect(() => {
     fetchUser();
     fetchMeals();
+    updateOfflineStatus();
+    
+    // Listen for online/offline events
+    const handleOnline = () => {
+      setIsOfflineMode(false);
+      syncOfflineData();
+    };
+    
+    const handleOffline = () => {
+      setIsOfflineMode(true);
+    };
+    
+    window.addEventListener('online', handleOnline);
+    window.addEventListener('offline', handleOffline);
+    
+    return () => {
+      window.removeEventListener('online', handleOnline);
+      window.removeEventListener('offline', handleOffline);
+    };
   }, []);
+
+  const updateOfflineStatus = () => {
+    setIsOfflineMode(!isOnline());
+  };
+
+  const syncOfflineData = async () => {
+    if (!user || !isOnline()) return;
+    
+    try {
+      const pendingMeals = await offlineStorage.getPendingMeals();
+      
+      for (const meal of pendingMeals) {
+        const { data, error } = await supabase
+          .from('meals')
+          .insert({
+            user_id: user.id,
+            name: meal.name,
+            calories: meal.calories,
+            protein: meal.protein,
+            date: meal.date,
+          });
+        
+        if (!error && data) {
+          await offlineStorage.markAsSynced('meals', meal.id);
+        }
+      }
+      
+      await fetchMeals();
+      showOfflineNotification('Sync Complete', 'Your meals have been synced');
+    } catch (error) {
+      console.error('Error syncing offline meals:', error);
+    }
+  };
 
   const fetchUser = async () => {
     const { data: { session } } = await supabase.auth.getSession();
@@ -57,31 +114,53 @@ export default function MealsPage() {
     setLoading(false);
   };
 
-  const handleAddMeal = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setAddingMeal(true);
+  const handleAddMeal = async () => {
+    if (!formData.name || !formData.calories) return;
 
     const { data: { session } } = await supabase.auth.getSession();
     if (!session) return;
 
     const today = new Date().toISOString().split('T')[0];
-    
-    const { error } = await supabase
-      .from('meals')
-      .insert({
-        user_id: session.user.id,
-        name: formData.name,
-        calories: parseInt(formData.calories),
-        protein: formData.protein ? parseFloat(formData.protein) : null,
-        date: today,
-      });
+    const mealData = {
+      id: `meal-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
+      user_id: session.user.id,
+      name: formData.name,
+      calories: parseInt(formData.calories),
+      protein: formData.protein ? parseFloat(formData.protein) : undefined,
+      date: today,
+      created_at: new Date().toISOString(),
+      synced: false,
+    };
 
-    if (error) {
-      console.error('Error adding meal:', error);
+    if (isOnline()) {
+      // Online: Save to Supabase
+      const { error } = await supabase
+        .from('meals')
+        .insert({
+          user_id: session.user.id,
+          name: formData.name,
+          calories: parseInt(formData.calories),
+          protein: formData.protein ? parseFloat(formData.protein) : null,
+          date: today,
+        });
+
+      if (error) {
+        console.error('Error adding meal:', error);
+        // Fallback to offline storage
+        await offlineStorage.saveMeal(mealData);
+        setIsOfflineMode(true);
+      } else {
+        setFormData({ name: '', calories: '', protein: '' });
+        await fetchMeals();
+      }
     } else {
+      // Offline: Save to local storage
+      await offlineStorage.saveMeal(mealData);
       setFormData({ name: '', calories: '', protein: '' });
       await fetchMeals();
+      showOfflineNotification('Meal Saved', 'Will sync when online');
     }
+    
     setAddingMeal(false);
   };
 

@@ -4,13 +4,16 @@ import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
 import { User, Workout } from '@/types';
-import { Exercise, calculateCaloriesBurned } from '@/lib/exercises';
+import { Exercise } from '@/lib/exercises-data';
+import { calculateCaloriesBurned } from '@/lib/exercises';
 import { ArrowLeft, Plus, TrendingUp } from 'lucide-react';
 
 // Import new components
 import ExerciseSelector from '@/components/ExerciseSelector';
 import WorkoutForm, { WorkoutData } from '@/components/WorkoutForm';
 import WorkoutList from '@/components/WorkoutList';
+
+export const dynamic = 'force-dynamic';
 
 export default function WorkoutsPage() {
   const router = useRouter();

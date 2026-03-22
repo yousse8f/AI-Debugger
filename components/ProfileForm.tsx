@@ -14,7 +14,7 @@ export default function ProfileForm({ user, onSave, loading }: ProfileFormProps)
     age: user?.age?.toString() || '',
     weight: user?.weight?.toString() || '',
     height: user?.height?.toString() || '',
-    gender: user?.gender || 'male' as 'male' | 'female' | 'other',
+    gender: user?.gender || 'male' as 'male' | 'female',
     goal: user?.goal || 'maintain' as 'lose' | 'maintain' | 'gain',
     activity_level: user?.activity_level || 'moderate' as 'sedentary' | 'light' | 'moderate' | 'active' | 'very_active',
   });

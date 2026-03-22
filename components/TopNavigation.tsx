@@ -2,9 +2,9 @@
 
 import { useState } from 'react';
 import { LogOut, UserCircle, Home, Utensils, Dumbbell, BarChart3, Menu, X, Settings, HelpCircle, Bell } from 'lucide-react';
-import { createClientComponentClient } from '@supabase/auth-helpers-nextjs';
 import { useRouter } from 'next/navigation';
 import { User } from '@/types';
+import { supabase } from '@/lib/supabase';
 
 interface TopNavigationProps {
   user: User | null;
@@ -14,7 +14,6 @@ export default function TopNavigation({ user }: TopNavigationProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
   const router = useRouter();
-  const supabase = createClientComponentClient();
 
   const handleSignOut = async () => {
     await supabase.auth.signOut();

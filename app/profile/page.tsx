@@ -8,6 +8,8 @@ import { calculateCalories, calculateCaloriesWithBodyComposition, getBodyComposi
 import TopNavigation from '@/components/TopNavigation';
 import { ArrowLeft, CheckCircle, User, Activity, Target, TrendingUp, Edit2, Save } from 'lucide-react';
 
+export const dynamic = 'force-dynamic';
+
 export default function ProfilePage() {
   const router = useRouter();
   const [user, setUser] = useState<UserType | null>(null);

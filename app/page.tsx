@@ -1,8 +1,12 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
+import { User } from '@/types';
+import { Activity, Target, TrendingUp, ArrowRight } from 'lucide-react';
+
+export const dynamic = 'force-dynamic';
 
 export default function HomePage() {
   const router = useRouter();

@@ -9,7 +9,7 @@ interface StatsSectionProps {
 
 export default function StatsSection({ user, caloriesBurned }: StatsSectionProps) {
   const bmr = user ? calculateBMR(user) : 0;
-  const tdee = user ? calculateTDEE(user) : 0;
+  const tdee = user ? calculateTDEE(bmr, user.activity_level) : 0;
 
   const stats = [
     {

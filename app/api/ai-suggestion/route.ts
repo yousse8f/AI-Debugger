@@ -1,8 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
 
 export async function POST(request: NextRequest) {
+  let remainingCalories = 0;
+  
   try {
-    const { remainingCalories } = await request.json();
+    const body = await request.json();
+    remainingCalories = body.remainingCalories;
 
     if (!remainingCalories || remainingCalories <= 0) {
       return NextResponse.json(

@@ -3,19 +3,13 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
-import { User, Meal, Workout, DailyStats } from '@/types';
-import { calculateCalories } from '@/lib/calculations';
-
-// Import components
+import { User, Workout, Meal, DailyStats } from '@/types';
+import { calculateDailyCalorieTarget, calculateCalories } from '@/lib/calculations';
 import TopNavigation from '@/components/TopNavigation';
-import DashboardHeader from '@/components/DashboardHeader';
-import CaloriesCard from '@/components/CaloriesCard';
-import QuickActions from '@/components/QuickActions';
-import MealsSection from '@/components/MealsSection';
-import WorkoutsSection from '@/components/WorkoutsSection';
-import StatsSection from '@/components/StatsSection';
-import AIAssistantCard from '@/components/AIAssistantCard';
 import BodyCompositionCard from '@/components/BodyCompositionCard';
+import QuickActions from '@/components/QuickActions';
+
+export const dynamic = 'force-dynamic';
 
 export default function DashboardPage() {
   const router = useRouter();
@@ -59,8 +53,8 @@ export default function DashboardPage() {
         const tdee = calculateCalories(userResponse.data).tdee;
         const dailyTarget = calculateCalories(userResponse.data).targetCalories;
         
-        const consumed = mealsResponse.data?.reduce((sum, meal) => sum + meal.calories, 0) || 0;
-        const burned = workoutsResponse.data?.reduce((sum, workout) => sum + workout.calories_burned, 0) || 0;
+        const consumed = mealsResponse.data?.reduce((sum: number, meal: Meal) => sum + meal.calories, 0) || 0;
+        const burned = workoutsResponse.data?.reduce((sum: number, workout: Workout) => sum + workout.calories_burned, 0) || 0;
         const net = consumed - burned;
         const remaining = dailyTarget - net;
 

@@ -8,7 +8,7 @@ interface StatsCardProps {
 
 export default function StatsCard({ user }: StatsCardProps) {
   const bmr = user ? calculateBMR(user) : 0;
-  const tdee = user ? calculateTDEE(user) : 0;
+  const tdee = user ? calculateTDEE(bmr, user.activity_level) : 0;
   const dailyTarget = user ? calculateDailyCalorieTarget(tdee, user.goal) : 0;
 
   const stats = [

@@ -1,8 +1,12 @@
 'use client';
 
 import { useState } from 'react';
-import { supabase } from '@/lib/supabase';
 import { useRouter } from 'next/navigation';
+import { supabase } from '@/lib/supabase';
+import { User } from '@/types';
+import { ArrowLeft, Mail, Lock, Eye, EyeOff, AlertCircle } from 'lucide-react';
+
+export const dynamic = 'force-dynamic';
 
 export default function AuthPage() {
   const [isSignUp, setIsSignUp] = useState(false);
