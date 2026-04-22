@@ -1,18 +1,16 @@
-# Calorie Tracker PWA
+# AI Debugger
 
-A complete mobile-first calorie tracking Progressive Web App built with Next.js 14 (App Router) and Supabase.
+An intelligent debugging assistant powered by AI, built with Next.js 14 (App Router) and modern web technologies.
 
 ## Features
 
-- 🔐 **User Authentication** - Secure signup/login with Supabase Auth
-- 👤 **User Profile** - Track age, weight, height, gender, goals, and activity level
-- 🧮 **Automatic Calculations** - BMR and TDEE calculated automatically
-- 🎯 **Daily Targets** - Calorie targets based on goals (lose/maintain/gain)
-- 🍽️ **Meal Tracking** - Add meals with calories and optional protein tracking
-- 💪 **Workout Tracking** - Log workouts with duration and calories burned
-- 📊 **Dashboard** - Clean mobile UI showing progress, remaining calories, and stats
-- 🤖 **AI Suggestions** - Get personalized meal suggestions based on remaining calories
-- 📱 **PWA Ready** - Installable on mobile devices with offline support
+- **AI-Powered Debugging** - Intelligent code analysis and error detection
+- **Real-time Analysis** - Instant feedback on code issues and suggestions
+- **Multi-language Support** - Debug JavaScript, TypeScript, Python, and more
+- **Smart Suggestions** - AI-driven solutions for common programming problems
+- **Interactive Dashboard** - Clean, modern interface for debugging workflows
+- **PWA Ready** - Installable on desktop and mobile devices
+- **Offline Support** - Core debugging features available without internet
 
 ## Tech Stack
 
@@ -25,19 +23,19 @@ A complete mobile-first calorie tracking Progressive Web App built with Next.js 
 ## Project Structure
 
 ```
-calorie-tracker-pwa/
+ai-debugger/
 ├── app/
 │   ├── api/                 # API routes
-│   │   └── ai-suggestion/  # AI meal suggestions
+│   │   └── ai-analysis/     # AI code analysis endpoints
 │   ├── auth/               # Authentication page
-│   ├── dashboard/          # Main dashboard
-│   ├── meals/              # Meal tracking
+│   ├── dashboard/          # Main debugging dashboard
+│   ├── editor/             # Code editor interface
 │   ├── profile/            # User profile
-│   ├── workouts/           # Workout tracking
+│   ├── sessions/           # Debugging sessions
 │   ├── globals.css         # Global styles
 │   └── layout.tsx          # Root layout
 ├── lib/
-│   ├── calculations.ts     # BMR/TDEE calculations
+│   ├── ai-analyzer.ts      # AI code analysis logic
 │   ├── supabase.ts         # Supabase client
 │   └── utils.ts            # Utility functions
 ├── types/
@@ -61,8 +59,8 @@ calorie-tracker-pwa/
 ### 2. Clone and Install
 
 ```bash
-git clone <your-repo-url>
-cd calorie-tracker-pwa
+git clone https://github.com/yousse8f/AI-Debugger.git
+cd AI-Debugger
 npm install
 ```
 
@@ -109,16 +107,16 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 The app uses three main tables:
 
 ### Users
-- Stores profile information (age, weight, height, gender, goals, activity level)
+- Stores profile information and debugging preferences
 - Automatically created when a user signs up
 
-### Meals
-- Tracks daily meals with calories and optional protein
-- Linked to user_id and date
+### Sessions
+- Tracks debugging sessions with code snippets and analysis results
+- Linked to user_id and timestamps
 
-### Workouts
-- Records workouts with type, duration, and calories burned
-- Linked to user_id and date
+### Issues
+- Records detected issues, suggestions, and resolutions
+- Linked to session_id and code context
 
 ## How It Works
 
@@ -127,23 +125,20 @@ The app uses three main tables:
 2. Supabase handles authentication securely
 3. User profiles are automatically created
 
-### Calorie Calculations
-1. **BMR** (Basal Metabolic Rate) calculated using Mifflin-St Jeor equation
-2. **TDEE** (Total Daily Energy Expenditure) = BMR × Activity Multiplier
-3. **Daily Target** adjusted based on goal:
-   - Lose: TDEE - 500 calories
-   - Maintain: TDEE
-   - Gain: TDEE + 500 calories
+### Code Analysis
+1. **Syntax Analysis** - Detect syntax errors and style issues
+2. **Logic Analysis** - Identify potential bugs and performance issues
+3. **AI Suggestions** - Provide intelligent code improvements and fixes
 
-### Daily Tracking
-- Meals and workouts are tracked per day
-- Dashboard shows real-time progress
-- Progress bar indicates daily target completion
+### Debugging Sessions
+- Code snippets are analyzed per session
+- Dashboard shows real-time analysis results
+- Progress bar indicates debugging completion
 
-### AI Suggestions
-- Rule-based system suggests balanced meals
-- Calculates macronutrient distribution
-- Can be enhanced with real AI APIs
+### AI Integration
+- Advanced AI models for code understanding
+- Context-aware suggestions and fixes
+- Integration with multiple AI APIs (OpenAI, Google AI, etc.)
 
 ## PWA Features
 
@@ -183,11 +178,11 @@ The app can be deployed to any platform that supports Next.js:
 - Components use Tailwind utility classes
 
 ### AI Integration
-Replace the rule-based AI in `app/api/ai-suggestion/route.ts` with:
-- OpenAI API
-- Google AI
-- Hugging Face models
-- Any other AI service
+The AI analyzer in `app/api/ai-analysis/route.ts` supports:
+- OpenAI API for advanced code analysis
+- Google AI for intelligent debugging
+- Hugging Face models for specialized tasks
+- Custom AI service integration
 
 ## Contributing
 
@@ -212,10 +207,10 @@ If you encounter any issues:
 
 ## Future Enhancements
 
-- [ ] Barcode scanning for food items
-- [ ] Recipe database integration
-- [ ] Social features and sharing
-- [ ] Advanced analytics and reports
-- [ ] Water tracking
-- [ ] Sleep tracking integration
-- [ ] Wearable device integration
+- [ ] Multi-language debugging support
+- [ ] Real-time collaborative debugging
+- [ ] Advanced code visualization
+- [ ] Integration with IDEs and editors
+- [ ] Automated testing suggestions
+- [ ] Performance profiling tools
+- [ ] Code quality metrics
